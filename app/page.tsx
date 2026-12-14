@@ -1,19 +1,39 @@
-import { Button } from "@/components/ui/button"
+import Preloader from "@/components/animations/Preloader"
+import CustomCursor from "@/components/animations/CustomCursor"
+import AnimationController from "@/components/animations/AnimationController"
+import Header from "@/components/layout/Header"
+import HeroSection from "@/components/sections/HeroSection"
+import AboutSection from "@/components/sections/AboutSection"
+import PortfolioSection from "@/components/sections/PortfolioSection"
+import ServicesSection from "@/components/sections/ServicesSection"
+import ProcessSection from "@/components/sections/ProcessSection"
+import MarqueeBanner from "@/components/sections/MarqueeBanner"
+import BlogSection from "@/components/sections/BlogSection"
+import CtaSection from "@/components/sections/CtaSection"
+import Footer from "@/components/layout/Footer"
 
-export default function Page() {
+export default function Home() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
+    <>
+      <Preloader />
+      <CustomCursor />
+      <AnimationController />
+
+      <div className="plinth relative min-h-screen bg-white text-dark-1 transition-colors duration-400 selection:bg-black selection:text-white dark:bg-dark-2 dark:text-white dark:selection:bg-white dark:selection:text-black">
+        <Header />
+
+        <main id="top" className="bg-white dark:bg-dark-2">
+          <HeroSection />
+          <AboutSection />
+          <PortfolioSection />
+          <ServicesSection />
+          <ProcessSection />
+          <MarqueeBanner />
+          <BlogSection />
+          <CtaSection />
+          <Footer />
+        </main>
       </div>
-    </div>
+    </>
   )
 }

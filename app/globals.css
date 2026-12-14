@@ -1,12 +1,17 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@import "lenis/dist/lenis.css";
+@import "./plinth.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+@source "./";
+@source "../components";
+@source "../lib";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
     --font-heading: var(--font-sans);
-    --font-sans: var(--font-sans);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
