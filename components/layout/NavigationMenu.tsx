@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import gsap from "gsap"
 import { useLenis } from "lenis/react"
-import { nav, site } from "@/config/site"
+import { nav, site, socials } from "@/config/site"
 import { projects, articles } from "@/config/portfolio"
 import { useMenu } from "@/hooks/use-menu"
 
@@ -112,13 +112,15 @@ export default function NavigationMenu({
   const items = active ? menus[active] : []
   const itemClass =
     "block w-full text-left py-1.5 font-medium tracking-tight opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+  const mainItemClass =
+    "block w-full text-left py-0 font-medium tracking-tight opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
   return (
     <nav
       ref={root}
       id="menu"
       aria-label="Site navigation"
       inert={!isOpen}
-      className="menu dark invisible fixed inset-0 z-90 text-white select-none"
+      className="menu dark invisible fixed inset-0 z-90 h-dvh overflow-hidden text-white select-none"
     >
       <div
         className="absolute inset-0 bg-[#02080e]"
@@ -126,12 +128,12 @@ export default function NavigationMenu({
         style={{ transform: "scaleY(0)" }}
       />
       <div
-        className="relative no-scrollbar flex h-dvh flex-col gap-8 overflow-y-auto px-(--header-x) pt-(--header-height) pb-(--header-x)"
+        className="relative grid h-dvh grid-rows-[minmax(0,1fr)_auto] gap-2 overflow-hidden px-(--header-x) pt-(--header-height) pb-(--header-x)"
         data-lenis-prevent
       >
         <ul
           ref={list}
-          className={`shrink-0 py-5 leading-[1.05] md:ml-[25vw] ${active ? "text-[clamp(26px,4.2vw,68px)]" : "text-[clamp(36px,6.8vw,110px)]"}`}
+          className={`no-scrollbar min-h-0 overflow-y-auto py-0 leading-[1.05] md:ml-[25vw] ${active ? "text-[clamp(26px,4.2vw,68px)]" : "text-[clamp(36px,6.8vw,110px)]"}`}
         >
           {active ? (
             <>
@@ -168,7 +170,10 @@ export default function NavigationMenu({
             <>
               {(Object.keys(menus) as Menu[]).map((name, i) => (
                 <li key={name} className="overflow-hidden">
-                  <button className={itemClass} onClick={() => setActive(name)}>
+                  <button
+                    className={mainItemClass}
+                    onClick={() => setActive(name)}
+                  >
                     <span className="mr-4 hidden align-top text-base sm:inline">
                       (0{i + 1})
                     </span>
@@ -179,7 +184,7 @@ export default function NavigationMenu({
               <li className="overflow-hidden">
                 <a
                   href="#contact"
-                  className={itemClass}
+                  className={mainItemClass}
                   onClick={(e) => {
                     e.preventDefault()
                     goTo("#contact")
@@ -195,23 +200,31 @@ export default function NavigationMenu({
           )}
         </ul>
         <div
-          className="flex flex-col items-start gap-2 opacity-0 md:absolute md:top-[35%]"
+          className="hidden flex-col items-start opacity-0 md:absolute md:top-[35%] md:left-(--header-x) md:flex"
           data-menu-element
         >
-          <span className="mb-3 text-sm text-white/50">Studio details</span>
-          <a href={"tel:" + site.phone.replaceAll(" ", "")}>{site.phone}</a>
+          <span className="mb-5 text-sm text-white/50">Studio details</span>
+          <ul className="flex flex-col gap-2.5 text-base font-medium">
+            {socials.map((name) => (
+              <li key={name}>{name}</li>
+            ))}
+          </ul>
         </div>
         <div
-          className="mt-auto flex flex-wrap items-end justify-between gap-4 opacity-0"
+          className="flex flex-wrap items-end justify-between gap-4 opacity-0"
           data-menu-element
         >
           <a href={"mailto:" + site.email} className="hover:underline">
             {site.email}
           </a>
-          <div className="max-w-[18ch] text-sm text-white/60 md:text-right">
+          <div className="max-w-[18ch] text-right text-sm text-white/60">
             {site.name}
             <br />
             Mumbai, India
+            <br />
+            <a href={"tel:" + site.phone.replaceAll(" ", "")}>
+              {site.phone}
+            </a>
           </div>
         </div>
       </div>
