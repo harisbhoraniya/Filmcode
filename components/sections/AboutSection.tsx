@@ -107,10 +107,10 @@ export default function AboutSection() {
                     width={1600}
                     height={1200}
                     sizes="(min-width: 768px) 42vw, 55vw"
-                    src="/assets/img/misc/6.webp"
-                    alt="Artistic agency showcase"
+                    src="/assets/img/misc/about-portrait.jpg"
+                    alt="Creative director portrait"
                     loading="lazy"
-                    className="size-full object-cover"
+                    className="size-full object-cover object-[75%_20%]"
                   />
                 </div>
               </div>

@@ -12,11 +12,47 @@ import Marquee from "@/components/animations/Marquee"
 
 // 5 Background Marquee Tracks matching reference-home-3.html
 const backgroundMarquees = [
-  { title: "Gallige Show", direction: "right" as const, speed: 40 },
-  { title: "Zinut Lekler", direction: "left" as const, speed: 80 },
-  { title: "Simplific", direction: "right" as const, speed: 40 },
-  { title: "Jaddame Plith", direction: "right" as const, speed: 80 },
-  { title: "Gallige Show", direction: "left" as const, speed: 40 },
+  {
+    titles: [
+      "5 Star Mush Decteor",
+      "Alian Online",
+      "Bajaj Electrical",
+      "Big Bazaar",
+      "Cafe Nilofar(Tea)",
+    ],
+    direction: "right" as const,
+    speed: 40,
+  },
+  {
+    titles: ["Daily Hunt", "Dhan", "Fevicoal", "Free Charge", "Genaral"],
+    direction: "left" as const,
+    speed: 80,
+  },
+  {
+    titles: ["Jolly Rancher", "KIA", "KIA 2", "KIT KAT"],
+    direction: "right" as const,
+    speed: 40,
+  },
+  {
+    titles: [
+      "Kotak Mutual Fund",
+      "Lux Classic Underware",
+      "Maruti WagonR",
+      "Nerolac Excel",
+    ],
+    direction: "right" as const,
+    speed: 80,
+  },
+  {
+    titles: [
+      "Netflix _Home",
+      "Netflix_Cafe",
+      "Paranjpe Developer",
+      "Revital",
+    ],
+    direction: "left" as const,
+    speed: 40,
+  },
 ]
 
 export default function PortfolioSection() {
@@ -51,7 +87,7 @@ export default function PortfolioSection() {
 
       // Initial setup
       gsap.set(bgs.slice(1), { clipPath: "inset(100% 0% 0% 0%)" })
-      gsap.set(images, { scale: 1.4 })
+      gsap.set(images, { scale: 1 })
       gsap.set(contents, { opacity: 0, pointerEvents: "none" })
 
       // Intro cards initial state
@@ -189,14 +225,18 @@ export default function PortfolioSection() {
         <div className="pointer-events-none absolute inset-0 flex flex-col justify-center space-y-[-2vh] select-none">
           {backgroundMarquees.map((m, idx) => (
             <div key={`mq-${idx}`} className="overflow-clip opacity-6">
-              <Marquee direction={m.direction} speed={m.speed} repeatCount={6}>
-                <div className="text-[20vh] leading-120 font-medium -tracking-4 whitespace-nowrap">
-                  {m.title}
-                </div>
-                <div className="relative mx-6 flex size-8 shrink-0 items-center justify-center text-current sm:mx-10 md:size-12">
-                  <div className="w-full border-3 border-current md:border-4"></div>
-                  <div className="absolute w-full rotate-90 border-3 border-current md:border-4"></div>
-                </div>
+              <Marquee direction={m.direction} speed={m.speed} repeatCount={2}>
+                {m.titles.map((title) => (
+                  <div key={title} className="flex items-center">
+                    <div className="text-[20vh] leading-120 font-medium -tracking-4 whitespace-nowrap">
+                      {title}
+                    </div>
+                    <div className="relative mx-6 flex size-8 shrink-0 items-center justify-center text-current sm:mx-10 md:size-12">
+                      <div className="w-full border-3 border-current md:border-4"></div>
+                      <div className="absolute w-full rotate-90 border-3 border-current md:border-4"></div>
+                    </div>
+                  </div>
+                ))}
               </Marquee>
             </div>
           ))}
@@ -212,7 +252,7 @@ export default function PortfolioSection() {
               width={900}
               height={1400}
               sizes="280px"
-              src="/assets/img/projects/portraits/3.webp"
+              src="/assets/img/projects/custom/berlin.jpg"
               alt="Project intro 1"
               loading="lazy"
               className="size-full object-cover"
@@ -226,7 +266,7 @@ export default function PortfolioSection() {
               width={900}
               height={1400}
               sizes="280px"
-              src="/assets/img/projects/portraits/2.webp"
+              src="/assets/img/projects/custom/traitors.jpg"
               alt="Project intro 2"
               loading="lazy"
               className="size-full object-cover"
@@ -272,7 +312,7 @@ export default function PortfolioSection() {
                         src={p.wideImg}
                         alt={p.title}
                         data-image-item
-                        className="size-full object-cover brightness-95 contrast-112 saturate-108"
+                        className="size-full bg-black object-contain brightness-95 contrast-112 saturate-108"
                       />
                     </picture>
                   </div>

@@ -132,3 +132,15 @@
     @apply font-sans;
     }
 }
+
+/* Hide scrollbar across the entire site while keeping scroll functional */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}

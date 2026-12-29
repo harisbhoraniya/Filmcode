@@ -28,8 +28,8 @@ export default function Home() {
           <PortfolioSection />
           <ServicesSection />
           <ProcessSection />
-          <MarqueeBanner />
-          <BlogSection />
+          {/* <MarqueeBanner /> */}
+          {/* <BlogSection /> */}
           <CtaSection />
           <Footer />
         </main>

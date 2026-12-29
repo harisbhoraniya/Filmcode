@@ -22,7 +22,7 @@ export default function StudioFooter({
       <div className="grid gap-12 md:grid-cols-12 md:gap-x-8">
         <div className="md:col-span-5">
           <div className="mb-5 text-[clamp(1.75rem,4vw,3rem)] leading-none font-bold tracking-tight">
-            {children ?? "Pyramid"}
+            Pyramid
           </div>
           <p className="text-lg font-semibold tracking-tight">
             Pyramid Studio7®
@@ -97,9 +97,12 @@ export default function StudioFooter({
         </p>
       </div>
 
-      <div className="mt-[clamp(8rem,15.5vw,18rem)] flex flex-col gap-3 pb-12 text-sm text-[var(--studio-muted)] sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-16 flex flex-col gap-3 pb-6 text-sm text-[var(--studio-muted)] sm:flex-row sm:items-center sm:justify-between">
         <span>Designed with imagination.</span>
         <span>© 2026 Pyramid Arts. All Rights Reserved.</span>
+      </div>
+      <div className="w-full overflow-hidden text-center text-[21vw] leading-[0.82] font-semibold tracking-tighter select-none">
+        <div className="translate-y-[25%]">{children ?? "Pyramid"}</div>
       </div>
     </footer>
   )

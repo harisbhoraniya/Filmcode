@@ -70,7 +70,7 @@ export default function ServicesSection() {
                             width={1600}
                             height={1200}
                             sizes="60px"
-                            src={"/assets/img/misc/" + images[index] + ".webp"}
+                            src={index === 1 ? "/assets/img/services/art-direction.jpg" : `/assets/img/services/${index + 1}.jpg`}
                             alt={s.title}
                             loading="lazy"
                             className="hover-list-image size-8 rounded-16 object-cover md:size-15"
@@ -128,9 +128,7 @@ export default function ServicesSection() {
                                 width={1600}
                                 height={1200}
                                 sizes="(min-width:768px) 32vw, 100vw"
-                                src={
-                                  "/assets/img/misc/" + images[index] + ".webp"
-                                }
+                                src={index === 1 ? "/assets/img/services/art-direction.jpg" : `/assets/img/services/${index + 1}.jpg`}
                                 alt={s.title}
                                 loading="lazy"
                                 className="size-full object-cover"
