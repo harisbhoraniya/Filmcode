@@ -8,10 +8,6 @@ import { projects, articles } from "@/config/portfolio"
 import { useMenu } from "@/hooks/use-menu"
 
 const menus = {
-  Homepages: [
-    { label: "Pyramid Studio7", href: "#top" },
-    { label: "Studio overview", href: "/home-3" },
-  ],
   Projects: [
     { label: "Projects Sequence", href: "#projects" },
     { label: "All projects", href: "/work" },
@@ -19,11 +15,10 @@ const menus = {
   ],
   "Inner Pages": [
     ...nav.filter((item) =>
-      ["/about", "/services", "/team", "/pricing", "/contact"].includes(
+      ["/about", "/services", "/team", "/contact"].includes(
         item.href
       )
     ),
-    { label: "Process", href: "#process" },
   ],
   Insights: [
     { label: "Our News", href: "#news" },
@@ -109,9 +104,9 @@ export default function NavigationMenu({
     if (lenis) lenis.scrollTo(href, { duration: 1.2, offset: -20 })
     else document.querySelector(href)?.scrollIntoView()
   }
-  const items = active ? menus[active] : []
+  const items = (active ? menus[active] : []) ?? []
   const itemClass =
-    "block w-full text-left py-1.5 font-medium tracking-tight opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
+    "block w-full text-left py-0 font-medium tracking-tight opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
   const mainItemClass =
     "block w-full text-left py-0 font-medium tracking-tight opacity-60 transition-opacity hover:opacity-100 focus-visible:opacity-100"
   return (
@@ -133,7 +128,7 @@ export default function NavigationMenu({
       >
         <ul
           ref={list}
-          className={`no-scrollbar min-h-0 overflow-y-auto py-0 leading-[1.05] md:ml-[25vw] ${active ? "text-[clamp(26px,4.2vw,68px)]" : "text-[clamp(36px,6.8vw,110px)]"}`}
+          className="no-scrollbar min-h-0 overflow-y-auto py-0 text-[clamp(36px,6.8vw,110px)] leading-[1.05] md:ml-[25vw]"
         >
           {active ? (
             <>
@@ -168,6 +163,21 @@ export default function NavigationMenu({
             </>
           ) : (
             <>
+              <li className="overflow-hidden">
+                <Link
+                  href="/"
+                  className={mainItemClass}
+                  onClick={() => {
+                    onClose()
+                    lenis?.start()
+                  }}
+                >
+                  <span className="mr-4 hidden align-top text-base sm:inline">
+                    (01)
+                  </span>
+                  Home
+                </Link>
+              </li>
               {(Object.keys(menus) as Menu[]).map((name, i) => (
                 <li key={name} className="overflow-hidden">
                   <button
@@ -175,26 +185,26 @@ export default function NavigationMenu({
                     onClick={() => setActive(name)}
                   >
                     <span className="mr-4 hidden align-top text-base sm:inline">
-                      (0{i + 1})
+                      (0{i + 2})
                     </span>
                     {name}
                   </button>
                 </li>
               ))}
               <li className="overflow-hidden">
-                <a
-                  href="#contact"
+                <Link
+                  href="/contact"
                   className={mainItemClass}
-                  onClick={(e) => {
-                    e.preventDefault()
-                    goTo("#contact")
+                  onClick={() => {
+                    onClose()
+                    lenis?.start()
                   }}
                 >
                   <span className="mr-4 hidden align-top text-base sm:inline">
                     (05)
                   </span>
                   Contact
-                </a>
+                </Link>
               </li>
             </>
           )}

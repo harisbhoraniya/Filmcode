@@ -1,6 +1,8 @@
 import Image from "next/image"
 import Link from "next/link"
 import { projects } from "@/config/portfolio"
+import ProjectShowcaseGrid from "@/components/sections/ProjectShowcaseGrid"
+import PageReveal from "@/components/animations/PageReveal"
 
 import { notFound } from "next/navigation"
 
@@ -23,12 +25,23 @@ export default async function Page({ params }: Props) {
       <Link href="/work" className="hover:underline">
         ← Selected work
       </Link>
-      <h1 className="mt-8 max-w-[20ch] text-[clamp(2.5rem,6vw,6rem)] leading-[1.06] font-medium tracking-tighter">
-        {item.title}
-      </h1>
-      <p className="my-6 text-lg">{item.client + " · " + item.year}</p>
-      <p className="mb-6 text-2xl">{item.tagline}</p>
-      <div className="relative aspect-[4/3] overflow-clip rounded-20 sm:aspect-video">
+      <PageReveal>
+        <h1
+          data-reveal
+          className="mt-8 max-w-[20ch] text-[clamp(2.5rem,6vw,6rem)] leading-[1.06] font-medium tracking-tighter"
+        >
+          {item.title}
+        </h1>
+        <p data-reveal className="my-6 text-lg">
+          {item.client + " · " + item.year}
+        </p>
+        <p data-reveal className="mb-6 text-2xl">
+          {item.tagline}
+        </p>
+        <div
+          data-reveal
+          className="relative aspect-[4/3] overflow-clip rounded-20 sm:aspect-video"
+        >
         <Image
           src={item.wideImg}
           alt={item.title}
@@ -45,6 +58,14 @@ export default async function Page({ params }: Props) {
           </li>
         ))}
       </ul>
+      </PageReveal>
+      {item.subProjects && item.subProjects.length > 0 && (
+        <ProjectShowcaseGrid
+          items={item.subProjects}
+          heading="Related Projects"
+          groupByCategory={item.slug === "concept-art"}
+        />
+      )}
     </article>
   )
 }

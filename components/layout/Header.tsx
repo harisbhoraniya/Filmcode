@@ -53,7 +53,7 @@ export default function Header() {
               </a>
 
               <a
-                href="#contact"
+                href="/contact"
                 className="hover-textSlide hidden text-white lg:block"
               >
                 <span className="hover-textSlide__wrap">

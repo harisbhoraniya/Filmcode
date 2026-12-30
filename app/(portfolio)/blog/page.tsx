@@ -1,17 +1,30 @@
 import Image from "next/image"
 import Link from "next/link"
 import { articles } from "@/config/portfolio"
+import PageReveal from "@/components/animations/PageReveal"
 
 export const metadata = { title: "Our news | Pyramid Studio7" }
 export default function Page() {
   return (
     <>
-      <h1 className="text-[clamp(3rem,9vw,9rem)] leading-none font-medium tracking-tighter">
-        Our news
-      </h1>
-      <div className="mt-12 grid gap-x-5 gap-y-14 sm:grid-cols-2">
-        {articles.map((item) => (
-          <Link className="group" key={item.slug} href={`/blog/${item.slug}`}>
+      <Link href="/" className="mb-8 inline-block hover:underline">
+        ← Home
+      </Link>
+      <PageReveal>
+        <h1
+          data-reveal
+          className="text-[clamp(3rem,9vw,9rem)] leading-none font-medium tracking-tighter"
+        >
+          Our news
+        </h1>
+        <div className="mt-12 grid gap-x-5 gap-y-14 sm:grid-cols-2">
+          {articles.map((item) => (
+            <Link
+              className="group"
+              data-reveal
+              key={item.slug}
+              href={`/blog/${item.slug}`}
+            >
             <div className="relative aspect-[4/3] overflow-clip rounded-20">
               <Image
                 fill
@@ -28,6 +41,7 @@ export default function Page() {
           </Link>
         ))}
       </div>
+      </PageReveal>
     </>
   )
 }

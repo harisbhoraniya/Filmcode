@@ -1,13 +1,21 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
+import PageReveal from "@/components/animations/PageReveal"
 export const metadata = { title: "Team | Pyramid Studio7" }
 export default function Page() {
   return (
     <section className="min-h-[74svh] px-6 pt-36 pb-24 sm:px-10">
-      <h1 className="text-[clamp(3rem,9vw,9rem)] leading-none font-medium tracking-tighter">
-        Our team
-      </h1>
-      <div className="mt-16 border-t border-[var(--line)] pt-8 md:grid md:grid-cols-2">
+      <PageReveal>
+        <h1
+          data-reveal
+          className="text-[clamp(3rem,9vw,9rem)] leading-none font-medium tracking-tighter"
+        >
+          Our team
+        </h1>
+        <div
+          data-reveal
+          className="mt-16 border-t border-[var(--line)] pt-8 md:grid md:grid-cols-2"
+        >
         <h2 className="text-4xl tracking-tight">Sandeep Shelar</h2>
         <div className="mt-6 text-xl md:mt-0">
           <p>Founder and film production designer</p>
@@ -21,6 +29,7 @@ export default function Page() {
           </Button>
         </div>
       </div>
+      </PageReveal>
     </section>
   )
 }

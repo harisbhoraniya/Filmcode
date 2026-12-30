@@ -86,7 +86,17 @@ export default function StudioFooter({
             </p>
             <ul className="space-y-2.5">
               {socials.map((name) => (
-                <li key={name}>{name} ↗</li>
+                <li key={name}>
+                  <a
+                    href={`https://${name.toLowerCase()}.com`}
+                    target="_blank"
+                    rel="noreferrer"
+                    data-cursor
+                    className="inline-block transition-opacity hover:opacity-70"
+                  >
+                    {name} ↗
+                  </a>
+                </li>
               ))}
             </ul>
           </div>

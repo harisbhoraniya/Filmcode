@@ -1,5 +1,6 @@
-import Header from "@/components/layout/StudioHeader"
-import Footer from "@/components/layout/StudioFooter"
+import Link from "next/link"
+import Header from "@/components/layout/Header"
+import Footer from "@/components/layout/Footer"
 import { site } from "@/config/site"
 
 export const metadata = {
@@ -15,6 +16,11 @@ export default function StudioLayout({
   return (
     <div className="studio min-h-svh bg-[var(--bg)] text-[var(--fg)]">
       <Header />
+      <div className="px-[9vw] pt-24 sm:pt-32">
+        <Link href="/" className="inline-block hover:underline">
+          ← Home
+        </Link>
+      </div>
       {children}
       <Footer />
     </div>

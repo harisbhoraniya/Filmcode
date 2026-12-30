@@ -6,7 +6,6 @@ import HeroSection from "@/components/sections/HeroSection"
 import AboutSection from "@/components/sections/AboutSection"
 import PortfolioSection from "@/components/sections/PortfolioSection"
 import ServicesSection from "@/components/sections/ServicesSection"
-import ProcessSection from "@/components/sections/ProcessSection"
 import MarqueeBanner from "@/components/sections/MarqueeBanner"
 import BlogSection from "@/components/sections/BlogSection"
 import CtaSection from "@/components/sections/CtaSection"
@@ -27,7 +26,6 @@ export default function Home() {
           <AboutSection />
           <PortfolioSection />
           <ServicesSection />
-          <ProcessSection />
           {/* <MarqueeBanner /> */}
           {/* <BlogSection /> */}
           <CtaSection />
